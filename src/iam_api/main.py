@@ -1,9 +1,9 @@
 from fastapi import FastAPI
 
-from iam_api.core.config import settings
+from iam_api.core.config import get_settings
 
 app = FastAPI(
-    title=settings.APP_NAME,
+    title=get_settings().app_name,
     version="1.0.0",
 )
 
@@ -11,5 +11,5 @@ app = FastAPI(
 def health_check():
     return {
         "status": "healthy",
-        "application": settings.APP_NAME,
+        "message": f"{get_settings().app_name} is running...",
     }
