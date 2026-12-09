@@ -3,11 +3,10 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from iam_api.modules.identity.models import (
-    Role,
     Permission,
+    Role,
     RolePermission,
 )
-
 
 INITIAL_ROLES = {
     "CLIENT": "A user who searches for properties.",

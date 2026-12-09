@@ -28,7 +28,7 @@ class UserRole(Base):
     id: Mapped[uuid.UUID] = mapped_column(
         Uuid(as_uuid=True),
         primary_key=True,
-        default=func.uuid7,
+        default=uuid.uuid7,
     )
 
     user_id: Mapped[uuid.UUID] = mapped_column(

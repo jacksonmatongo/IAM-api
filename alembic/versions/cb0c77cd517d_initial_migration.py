@@ -1,8 +1,8 @@
-"""create identity tables
+"""initial migration
 
-Revision ID: 1897920ce6c1
+Revision ID: cb0c77cd517d
 Revises: 
-Create Date: 2026-11-13 12:54:35.471841
+Create Date: 2026-12-09 12:03:20.208953
 
 """
 from typing import Sequence, Union
@@ -12,7 +12,7 @@ import sqlalchemy as sa
 from alembic import op
 
 # revision identifiers, used by Alembic.
-revision: str = '1897920ce6c1'
+revision: str = 'cb0c77cd517d'
 down_revision: Union[str, Sequence[str], None] = None
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
@@ -38,11 +38,11 @@ def upgrade() -> None:
     )
     op.create_table('users',
     sa.Column('id', sa.UUID(), nullable=False),
-    sa.Column('email', sa.String(length=225), nullable=False),
-    sa.Column('password_hash', sa.String(length=225), nullable=False),
+    sa.Column('email', sa.String(length=255), nullable=False),
+    sa.Column('password_hash', sa.String(length=255), nullable=False),
     sa.Column('full_name', sa.String(length=150), nullable=False),
     sa.Column('phone', sa.String(length=20), nullable=True),
-    sa.Column('status', sa.Enum('ACTIVE', 'INACTIVE', 'DISABLED', 'FRONZEN', name='user_status'), nullable=False),
+    sa.Column('status', sa.Enum('active', 'inactive', 'disabled', 'frozen', name='user_status'), nullable=False),
     sa.Column('created_at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False),
     sa.Column('updated_at', sa.DateTime(timezone=True), server_default=sa.text('now()'), nullable=False),
     sa.PrimaryKeyConstraint('id')
@@ -55,7 +55,7 @@ def upgrade() -> None:
     sa.ForeignKeyConstraint(['permission_id'], ['permissions.id'], ondelete='RESTRICT'),
     sa.ForeignKeyConstraint(['role_id'], ['roles.id'], ondelete='CASCADE'),
     sa.PrimaryKeyConstraint('id'),
-    sa.UniqueConstraint('role_id', 'permission_id', name='uq_role_permissins_role_permission')
+    sa.UniqueConstraint('role_id', 'permission_id', name='uq_role_permissions_role_permission')
     )
     op.create_index(op.f('ix_role_permissions_permission_id'), 'role_permissions', ['permission_id'], unique=False)
     op.create_index(op.f('ix_role_permissions_role_id'), 'role_permissions', ['role_id'], unique=False)

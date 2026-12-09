@@ -4,7 +4,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.pool import NullPool
 
 from alembic import context
-from iam_api.core.config import settings
+from iam_api.core.config import get_settings
 from iam_api.core.database import Base
 from iam_api.modules.identity import models  # noqa: F401
 
@@ -16,9 +16,10 @@ if config.config_file_name is not None:
 target_metadata = Base.metadata
 
 def run_migrations_offline() -> None:
+    """Run migrations in 'offline' mode."""
 
     context.configure(
-        url=settings.DATABASE_URL,
+        url=get_settings().database_url,
         target_metadata=target_metadata,
         literal_binds=True,
         dialect_opts={"paramstyle": "named"},
@@ -30,9 +31,14 @@ def run_migrations_offline() -> None:
 
 
 def run_migrations_online() -> None:
+    """Run migrations in 'online' mode.
 
+    In this scenario we need to create an Engine
+    and associate a connection with the context.
+
+    """
     connectable = create_engine(
-        settings.DATABASE_URL,
+        get_settings().database_url,
         poolclass=NullPool
     )
 

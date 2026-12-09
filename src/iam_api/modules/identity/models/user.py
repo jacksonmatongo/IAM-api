@@ -19,7 +19,7 @@ class UserStatus(str, Enum):
     ACTIVE="active"
     INACTIVE="inactive"
     DISABLED="disabled"
-    FROZEN="fronzen"
+    FROZEN="frozen"
 
 class User(Base):
     __tablename__ = "users"
