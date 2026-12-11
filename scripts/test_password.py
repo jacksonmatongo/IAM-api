@@ -1,4 +1,8 @@
-from iam_api.modules.authentication.services.password import hash_password, verify_password
+from iam_api.modules.authentication.services.password import (
+    hash_password,
+    verify_password,
+)
+
 
 def main():
     password = "Jackson@2026"

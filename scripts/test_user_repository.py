@@ -1,6 +1,10 @@
 from iam_api.core.database import SessionLocal
-from iam_api.modules.identity.repository.user_repository import create_user,get_user_by_email
 from iam_api.modules.authentication.services.password import hash_password
+from iam_api.modules.identity.repository.user_repository import (
+    create_user,
+    get_user_by_email,
+)
+
 
 def main():
     with SessionLocal.begin() as db:
