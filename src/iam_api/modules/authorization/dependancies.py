@@ -1,3 +1,4 @@
+from collections.abc import Callable
 from uuid import UUID
 
 import jwt
@@ -8,6 +9,9 @@ from sqlalchemy.orm import Session
 from iam_api.core.database import get_db
 from iam_api.modules.authentication.services.token import decode_access_token
 from iam_api.modules.identity.models import User, UserStatus
+from iam_api.modules.identity.repository.permission_repository import (
+    get_user_permissions,
+)
 from iam_api.modules.identity.repository.user_repository import get_user_by_id
 
 bearer_scheme = HTTPBearer(
@@ -67,3 +71,27 @@ def get_current_user(
         )
         
     return user
+
+current_user_dependency = Depends(get_current_user)
+
+def require_permission(required_permission: str) -> Callable:
+    
+    def permission_checker(
+        current_user: User = current_user_dependency,
+        db: Session = database_dependency,
+    ) -> User:
+        
+        permissions = get_user_permissions(
+            db=db,
+            user_id=current_user.id,
+        )
+        
+        if required_permission not in permissions:
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="You do not have permission to perform this action",
+            )
+            
+        return current_user
+    
+    return permission_checker
